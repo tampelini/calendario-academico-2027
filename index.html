@@ -37,11 +37,14 @@ a{color:var(--brand)}
 /* Cabeçalho */
 .hero{background:linear-gradient(135deg,#5d1620 0%,#7a1f2b 55%,#a23645 100%);color:#fff;padding:44px 0 76px;position:relative;overflow:hidden}
 .hero::after{content:"2027";position:absolute;right:-12px;bottom:-64px;font:700 240px/1 var(--serif);color:rgba(255,255,255,.07);letter-spacing:-8px;pointer-events:none}
-.logo{display:inline-block;background:#fff;border-radius:14px;padding:12px 18px;margin:0 0 22px;box-shadow:0 6px 20px rgba(0,0,0,.18);position:relative;z-index:1}
-.logo img{display:block;height:52px;width:auto}
-@media (max-width:680px){.logo img{height:40px}}
+.title-row{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:12px;position:relative;z-index:1}
+.title-row h1{margin-bottom:0}
+.title-row>div:first-child{flex:1;min-width:0}
+.logo{flex:none;background:#fff;border-radius:14px;padding:12px 18px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.logo img{display:block;height:clamp(26px,5.2vw,56px);width:auto}
+@media (max-width:680px){.logo{padding:8px 10px;border-radius:10px}}
 .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin:0 0 10px}
-.hero h1{font:700 clamp(32px,6vw,54px)/1.05 var(--serif);margin:0 0 12px;letter-spacing:-.01em}
+.hero h1{font:700 clamp(28px,5vw,52px)/1.05 var(--serif);margin:0 0 12px;letter-spacing:-.01em}
 .hero p.lead{max-width:640px;margin:0 0 20px;opacity:.92;font-size:17px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;transition:transform .12s,background .12s}
@@ -54,7 +57,9 @@ a{color:var(--brand)}
 /* Resumo */
 .summary{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:-48px;position:relative;z-index:1}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-.sem{padding:18px 20px;display:flex;gap:16px;align-items:center}
+.sem{padding:18px 20px;display:flex;gap:16px;align-items:center;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.sem:hover{border-color:var(--brand)}
+.sem .go{font-size:13px;font-weight:700;color:var(--brand);white-space:nowrap}
 .sem .big{font:700 40px/1 var(--serif);color:var(--brand)}
 .sem .big small{display:block;font:600 11px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 .sem h2{margin:0 0 2px;font-size:16px}
@@ -74,6 +79,12 @@ section{margin-top:32px}
 .next .when{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
 .next .what{font-weight:650;margin:4px 0 2px;line-height:1.3}
 .next .rel{font-size:13px;color:var(--muted)}
+.next .soon .rel b{color:var(--c)}
+.next .now{background:color-mix(in srgb,var(--c) 9%,var(--surface))}
+.live{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--c);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:1px}
+.sem-facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.sem-facts .badge b{color:var(--ink)}
+.year.six{margin-bottom:8px}
 
 /* Barra de controle */
 .toolbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:28px;padding:12px 0}
@@ -83,8 +94,8 @@ section{margin-top:32px}
 .search input::-webkit-search-cancel-button{display:none}
 .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
 .search button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;width:30px;height:30px;border-radius:50%;color:var(--muted);font-size:18px;line-height:1}
-.seg{display:inline-flex;background:var(--surface-2);border-radius:999px;padding:3px;border:1px solid var(--line)}
-.seg button{border:0;background:none;padding:7px 15px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;max-width:100%;overflow-x:auto;scrollbar-width:none;background:var(--surface-2);border-radius:999px;padding:3px;border:1px solid var(--line)}
+.seg button{white-space:nowrap;border:0;background:none;padding:7px 15px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted)}
 .seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -208,9 +219,13 @@ footer p{margin:0 0 8px;max-width:780px}
 
 <header class="hero">
   <div class="wrap">
-    <div class="logo"><img src="logo-faculdade-donaduzzi.png" alt="Faculdade Donaduzzi" width="720" height="202"></div>
-    <p class="eyebrow">Biopark · Toledo/PR</p>
-    <h1>Calendário Acadêmico 2027</h1>
+    <div class="title-row">
+      <div>
+        <p class="eyebrow">Biopark · Toledo/PR</p>
+        <h1>Calendário Acadêmico 2027</h1>
+      </div>
+      <div class="logo"><img src="logo-faculdade-donaduzzi.png" alt="Faculdade Donaduzzi" width="720" height="202"></div>
+    </div>
     <p class="lead">Período letivo, feriados, prazos, eventos e atividades do ano em um só lugar. Baseado no calendário oficial aprovado pela Resolução CSU nº 11/2026.</p>
     <div class="hero-actions">
       <a class="btn solid" href="https://drive.google.com/file/d/1ztZlyFBUG73HuztzG3hHO5P6tEKgQPNk/view?usp=sharing" target="_blank" rel="noopener">
@@ -249,6 +264,8 @@ footer p{margin:0 0 8px;max-width:780px}
         </label>
         <div class="seg" role="group" aria-label="Modo de visualização">
           <button data-view="ano">Ano</button>
+          <button data-view="s1">1º semestre</button>
+          <button data-view="s2">2º semestre</button>
           <button data-view="mes">Mês</button>
           <button data-view="lista">Lista</button>
         </div>
@@ -488,26 +505,33 @@ function hi(text){
 
 // Resumo e próximos
 function renderSummary(){
-  $("summary").innerHTML = SEMESTRES.map(s => {
+  $("summary").innerHTML = SEMESTRES.map((s,i) => {
     const a = parse(s.ini), b = parse(s.fim);
     const pct = today<a ? 0 : today>b ? 100 : Math.round(days(a,today)/days(a,b)*100);
     const st = today<a ? `Começa em ${days(today,a)} dia${days(today,a)===1?"":"s"}` : today>b ? "Encerrado" : `Em andamento · ${pct}% concluído`;
-    return `<div class="card sem"><div class="big">${s.dias}<small>dias letivos</small></div>
+    return `<button class="card sem" data-view="s${i+1}" aria-label="Ver ${s.nome}"><div class="big">${s.dias}<small>dias letivos</small></div>
       <div class="sem-info"><h2>${s.nome}</h2><p>${pad(a.getDate())}/${pad(a.getMonth()+1)} a ${pad(b.getDate())}/${pad(b.getMonth()+1)} · ${st}</p>
-      <div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div></div></div>`;
+      <div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div></div><span class="go">Ver semestre ›</span></button>`;
   }).join("");
 }
 function rel(ev){
-  if(ev.s<=today && ev.e>=today) return same(ev.s,ev.e) ? "Hoje" : "Em andamento";
+  if(ev.s<=today && ev.e>=today) return same(ev.s,ev.e) ? "Hoje" : "Acontecendo agora";
   const n = days(today,ev.s);
   return n===1 ? "Amanhã" : n<60 ? `Em ${n} dias` : `Em ${Math.round(n/30)} meses`;
 }
 function renderNext(){
-  const list = EVENTS.filter(e => !e.tbd && e.e>=today).sort(sortEv).slice(0,4);
+  const all = EVENTS.filter(e => !e.tbd && e.e>=today).sort(sortEv);
+  const now = all.filter(e => e.s<=today), prox = all.filter(e => e.s>today);
+  const n30 = prox.filter(e => days(today,e.s)<=30).length;
+  const list = now.concat(prox).slice(0, Math.max(8, now.length+4));
   $("nextSec").hidden = !list.length;
-  $("todayLbl").textContent = "a partir de hoje, " + today.toLocaleDateString("pt-BR");
-  $("next").innerHTML = list.map(ev => `<button style="--c:var(--c-${ev.cat})" data-ev="${ev.i}">
-    <div class="when">${fmtShort(ev)}</div><div class="what">${esc(ev.t)}</div><div class="rel">${rel(ev)} · ${CATS[ev.cat].nome}</div></button>`).join("");
+  $("todayLbl").textContent = "hoje é " + today.toLocaleDateString("pt-BR") +
+    (now.length ? ` · ${now.length} em andamento` : "") + ` · ${n30} nos próximos 30 dias`;
+  $("next").innerHTML = list.map(ev => {
+    const on = ev.s<=today, soon = !on && days(today,ev.s)<=7;
+    return `<button class="${on?"now":soon?"soon":""}" style="--c:var(--c-${ev.cat})" data-ev="${ev.i}">
+    <div class="when">${fmtShort(ev)}${on?`<span class="live">agora</span>`:""}</div><div class="what">${esc(ev.t)}</div><div class="rel"><b>${rel(ev)}</b> · ${CATS[ev.cat].nome}</div></button>`;
+  }).join("");
 }
 
 // Filtros
@@ -595,9 +619,25 @@ function renderList(){
   return `<h2 class="sec-title">${what} <small>${total} encontrado${total===1?"":"s"}</small></h2>` +
     (h || `<div class="empty">Nada encontrado. Tente outro termo ou limpe os filtros.</div>`);
 }
+function renderSem(k){
+  const sm = SEMESTRES[k-1], meses = k===1 ? [0,1,2,3,4,5] : [6,7,8,9,10,11];
+  const a = parse(sm.ini), b = parse(sm.fim), f = d => pad(d.getDate())+"/"+pad(d.getMonth()+1);
+  const all = EVENTS.filter(matches).sort(sortEv);
+  let h = "", total = 0;
+  for(const m of meses){
+    const evs = all.filter(e => e.tbd ? e.mes===m : e.s.getMonth()===m);
+    if(!evs.length) continue;
+    total += evs.length;
+    h += `<div class="list-head"><h3>${MESES[m]}</h3><span>${evs.length} evento${evs.length===1?"":"s"}${LETIVOS[m+1] ? " · dias letivos: "+LETIVOS[m+1] : ""}</span></div><div class="events">${evs.map(evRow).join("")}</div>`;
+  }
+  return `<h2 class="sec-title">${sm.nome} <small>${MESES[meses[0]].toLowerCase()} a ${MESES[meses[5]].toLowerCase()} · ${total} evento${total===1?"":"s"}</small></h2>
+    <div class="sem-facts"><span class="badge">Início das aulas: <b>${f(a)}</b></span><span class="badge">Encerramento: <b>${f(b)}</b></span><span class="badge">Dias letivos: <b>${sm.dias}</b></span></div>
+    <div class="year six">${meses.map(miniMonth).join("")}</div>` +
+    (h || `<div class="empty">Nenhum evento neste semestre com os filtros atuais.</div>`);
+}
 function render(){
   renderChips();
-  $("view").innerHTML = state.view==="ano" ? renderYear() : state.view==="mes" ? renderMonth() : renderList();
+  $("view").innerHTML = state.view==="ano" ? renderYear() : state.view==="s1" ? renderSem(1) : state.view==="s2" ? renderSem(2) : state.view==="mes" ? renderMonth() : renderList();
 }
 
 // Detalhe
@@ -680,9 +720,9 @@ document.addEventListener("click", e => {
   if(!t || t.closest("dialog")) return;
   const ds = t.dataset;
   if(ds.ev!==undefined) return openEvent(EVENTS[+ds.ev]);
-  if(ds.view){ state.view = ds.view; state.day = null; if(ds.view!=="lista") state.monthFilter = null; return render(); }
+  if(ds.view){ state.view = ds.view; state.day = null; if(ds.view!=="lista") state.monthFilter = null; render(); if(t.closest("#summary")) document.querySelector(".toolbar").scrollIntoView({block:"start"}); return; }
   if(ds.m!==undefined){
-    if(ds.m==="all"){ state.monthFilter = null; state.day = null; if(state.view==="mes") state.view = "ano"; return render(); }
+    if(ds.m==="all"){ state.monthFilter = null; state.day = null; if(state.view!=="lista") state.view = "ano"; return render(); }
     const m = +ds.m;
     if(state.view==="lista"){ state.monthFilter = state.monthFilter===m ? null : m; return render(); }
     return goMonth(m);
@@ -692,7 +732,7 @@ document.addEventListener("click", e => {
   if(ds.day){
     if(ds.day==="clear"){ state.day = null; return render(); }
     const [m,d] = ds.day.split("-").map(Number);
-    if(state.view==="ano"){
+    if(state.view!=="mes"){
       const evs = EVENTS.filter(x => onDay(x,new Date(ANO,m,d)) && matches(x));
       if(evs.length===1) return openEvent(evs[0]);
       return goMonth(m,d);
