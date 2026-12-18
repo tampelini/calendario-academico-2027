@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendário Acadêmico 2027 · Faculdade Donaduzzi</title>
+<meta name="description" content="Calendário Acadêmico e de Eventos 2027 da Faculdade Donaduzzi, com busca, filtros por mês e categoria e detalhes de cada atividade.">
+<meta name="theme-color" content="#7a1f2b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237a1f2b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fff'%3E27%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#faf6f2; --surface:#ffffff; --surface-2:#f3ece6; --ink:#231a1b; --muted:#6f6163; --line:#e6dbd4;
+  --brand:#7a1f2b; --brand-2:#a23645; --brand-ink:#ffffff; --weekend:#f7f1ec; --shadow:0 1px 2px rgba(60,20,25,.06),0 8px 24px rgba(60,20,25,.07);
+  --c-feriado:#c62828; --c-letivo:#2e7d32; --c-prazo:#d9730d; --c-docente:#8e5aa8; --c-mentorias:#6a9a1f;
+  --c-cpa:#d01f78; --c-evento:#1c6fc9; --c-acao:#00857a; --c-institucional:#4b43a8;
+  --radius:14px;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#171213; --surface:#211a1b; --surface-2:#2a2122; --ink:#f3eae8; --muted:#b3a3a4; --line:#3a2e30;
+    --brand:#c9505f; --brand-2:#e07a86; --brand-ink:#1a0d0f; --weekend:#1c1617; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    --c-feriado:#ef6a62; --c-letivo:#6cc070; --c-prazo:#f2a14a; --c-docente:#c095d6; --c-mentorias:#a9d15c;
+    --c-cpa:#f06aae; --c-evento:#6aaef5; --c-acao:#4cc7bb; --c-institucional:#9a93ec;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* Cabeçalho */
+.hero{background:linear-gradient(135deg,#5d1620 0%,#7a1f2b 55%,#a23645 100%);color:#fff;padding:44px 0 76px;position:relative;overflow:hidden}
+.hero::after{content:"2027";position:absolute;right:-12px;bottom:-64px;font:700 240px/1 var(--serif);color:rgba(255,255,255,.07);letter-spacing:-8px;pointer-events:none}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin:0 0 10px}
+.hero h1{font:700 clamp(32px,6vw,54px)/1.05 var(--serif);margin:0 0 12px;letter-spacing:-.01em}
+.hero p.lead{max-width:640px;margin:0 0 20px;opacity:.92;font-size:17px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;transition:transform .12s,background .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.hero .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
+.hero .btn.solid{background:#fff;color:#6a1924;border-color:#fff}
+.btn svg{width:17px;height:17px;flex:none}
+
+/* Resumo */
+.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:-48px;position:relative;z-index:1}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.sem{padding:18px 20px;display:flex;gap:16px;align-items:center}
+.sem .big{font:700 40px/1 var(--serif);color:var(--brand)}
+.sem .big small{display:block;font:600 11px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.sem h2{margin:0 0 2px;font-size:16px}
+.sem p{margin:0;color:var(--muted);font-size:14.5px}
+.sem-info{flex:1;min-width:0}
+.bar{height:6px;border-radius:99px;background:var(--surface-2);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:99px}
+
+/* Próximos */
+section{margin-top:32px}
+.sec-title{font:700 22px/1.2 var(--serif);margin:0 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sec-title small{font:500 14px var(--sans);color:var(--muted)}
+.next{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.next button{all:unset;cursor:pointer;display:block;box-sizing:border-box;padding:14px 16px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);min-height:100%}
+.next button:hover{box-shadow:var(--shadow)}
+.next button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.next .when{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
+.next .what{font-weight:650;margin:4px 0 2px;line-height:1.3}
+.next .rel{font-size:13px;color:var(--muted)}
+
+/* Barra de controle */
+.toolbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:28px;padding:12px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;padding:11px 38px 11px 40px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.search input::-webkit-search-cancel-button{display:none}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+.search button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;width:30px;height:30px;border-radius:50%;color:var(--muted);font-size:18px;line-height:1}
+.seg{display:inline-flex;background:var(--surface-2);border-radius:999px;padding:3px;border:1px solid var(--line)}
+.seg button{border:0;background:none;padding:7px 15px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.chip.cat[aria-pressed=true]{background:color-mix(in srgb,var(--c) 16%,var(--surface));border-color:var(--c);color:var(--ink)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.chip .n{font-weight:500;opacity:.7}
+
+/* Ano */
+.year{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mini{padding:14px 14px 12px}
+.mini-head{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;width:100%;margin-bottom:8px}
+.mini-head:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+.mini-head b{font:700 18px var(--serif)}
+.mini-head span{font-size:12.5px;color:var(--muted)}
+.mini-head:hover b{color:var(--brand)}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.dow{font-size:11px;font-weight:700;color:var(--muted);text-align:center;padding:2px 0}
+.mini .d{aspect-ratio:1;border:0;background:none;border-radius:8px;font-size:13px;display:grid;place-items:center;position:relative;padding:0;color:var(--ink)}
+.mini .d.we{color:var(--muted)}
+.mini .d.has{background:color-mix(in srgb,var(--c) 20%,transparent);font-weight:700}
+.mini .d.solid{background:var(--c);color:#fff}
+@media (prefers-color-scheme:dark){.mini .d.solid{color:#16090b}}
+.mini .d.has:hover{outline:2px solid var(--c)}
+.mini .d.today,.cell.today .num{box-shadow:inset 0 0 0 2px var(--ink)}
+.mini .d.dim{opacity:.28}
+.mini .d i{position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.75}
+
+/* Mês */
+.month-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.month-head h2{font:700 30px/1 var(--serif);margin:0;min-width:190px}
+.nav{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;font-size:18px}
+.nav:disabled{opacity:.35;cursor:default}
+.badge{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.big-grid{overflow:hidden}
+.big-grid .dow{padding:9px 0;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.cells{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cell{min-height:108px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px;display:flex;flex-direction:column;gap:3px;background:var(--surface);min-width:0;text-align:left}
+.cell:nth-child(7n){border-right:0}
+.cell.we{background:var(--weekend)}
+.cell.out{background:transparent}
+.cell .num{all:unset;cursor:pointer;font-weight:700;font-size:14px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
+.cell .num:hover{background:var(--surface-2)}
+.cell.sel .num{background:var(--brand);color:var(--brand-ink)}
+.pill{all:unset;cursor:pointer;box-sizing:border-box;display:block;width:100%;font-size:12px;line-height:1.25;font-weight:600;padding:3px 6px;border-radius:6px;background:color-mix(in srgb,var(--c) 16%,transparent);border-left:3px solid var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill:hover{background:color-mix(in srgb,var(--c) 30%,transparent)}
+.pill:focus-visible{outline:2px solid var(--brand)}
+.more{font-size:11.5px;color:var(--muted);padding-left:4px;font-weight:600}
+.dots{display:none;gap:3px;flex-wrap:wrap;justify-content:center}
+.dots .dot{width:7px;height:7px}
+
+/* Lista */
+.list-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:22px 0 8px;flex-wrap:wrap}
+.list-head h3{font:700 20px var(--serif);margin:0}
+.list-head span,.linkbtn{font-size:13.5px;color:var(--muted)}
+.linkbtn{border:0;background:none;text-decoration:underline;padding:0}
+.events{display:grid;gap:8px}
+.ev{all:unset;cursor:pointer;box-sizing:border-box;display:grid;grid-template-columns:74px 1fr auto;gap:14px;align-items:center;width:100%;padding:12px 16px 12px 12px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px}
+.ev:hover{box-shadow:var(--shadow)}
+.ev:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.ev .date{text-align:center;line-height:1.1}
+.ev .date b{display:block;font:700 22px var(--serif)}
+.ev .date b.rng{font-size:16px}
+.ev .date span{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ev .t{font-weight:650;line-height:1.3}
+.ev .m{font-size:13.5px;color:var(--muted);margin-top:2px}
+.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);white-space:nowrap}
+.empty{padding:36px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius)}
+mark{background:color-mix(in srgb,var(--brand) 22%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+
+/* Detalhe */
+dialog{border:0;border-radius:18px;padding:0;max-width:540px;width:calc(100% - 28px);background:var(--surface);color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(30,10,14,.55);backdrop-filter:blur(3px)}
+.dlg-top{padding:22px 24px 18px;border-top:6px solid var(--c);position:relative}
+.dlg-top h2{font:700 24px/1.2 var(--serif);margin:10px 40px 6px 0}
+.dlg-top .when{font-size:15.5px;font-weight:600}
+.dlg-top .sub{font-size:14px;color:var(--muted)}
+.x{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--surface-2);font-size:20px;line-height:1}
+.dlg-body{padding:0 24px 6px}
+.dlg-body p{margin:0 0 12px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 14px;font-size:14.5px}
+dt{color:var(--muted)}
+dd{margin:0}
+.dlg-actions{display:flex;flex-wrap:wrap;gap:8px;padding:14px 24px 22px;border-top:1px solid var(--line)}
+.dlg-actions .btn{font-size:13.5px;padding:8px 14px}
+
+/* Rodapé */
+.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.note{padding:16px 18px;font-size:14.5px}
+.note h3{margin:0 0 6px;font-size:15px}
+.note p{margin:0;color:var(--muted)}
+footer{margin:40px 0 0;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer p{margin:0 0 8px;max-width:780px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+
+@media (max-width:900px){.year{grid-template-columns:repeat(2,1fr)}.next{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:680px){
+  .summary,.notes{grid-template-columns:1fr}
+  .hero{padding:32px 0 68px}
+  .cell{min-height:58px;padding:4px 2px;align-items:center}
+  .pill,.more{display:none}
+  .dots{display:flex}
+  .ev{grid-template-columns:62px 1fr;gap:10px}
+  .ev .tag{grid-column:2;justify-self:start}
+  .month-head h2{font-size:26px;min-width:150px}
+}
+@media (max-width:480px){.year{grid-template-columns:1fr}.next{grid-template-columns:1fr}.seg button{padding:7px 11px}}
+@media print{
+  .toolbar,.hero-actions,.next-sec,dialog,.toast,.nav{display:none!important}
+  .hero{background:none;color:#000;padding:0 0 10px}.hero::after{display:none}
+  .summary{margin-top:0}.card,.ev{box-shadow:none;break-inside:avoid}
+  body{background:#fff}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Faculdade Donaduzzi · Biopark · Toledo/PR</p>
+    <h1>Calendário Acadêmico 2027</h1>
+    <p class="lead">Período letivo, feriados, prazos, eventos e atividades do ano em um só lugar. Baseado no calendário oficial aprovado pela Resolução CSU nº 11/2026.</p>
+    <div class="hero-actions">
+      <a class="btn solid" href="https://drive.google.com/file/d/1ztZlyFBUG73HuztzG3hHO5P6tEKgQPNk/view?usp=sharing" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>
+        Calendário original (PDF)
+      </a>
+      <button class="btn" id="icsAll">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>
+        Adicionar tudo à minha agenda
+      </button>
+      <button class="btn" id="printBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg>
+        Imprimir
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="summary" id="summary"></div>
+
+    <section class="next-sec" id="nextSec">
+      <h2 class="sec-title">Próximos eventos <small id="todayLbl"></small></h2>
+      <div class="next" id="next"></div>
+    </section>
+  </div>
+
+  <div class="toolbar">
+    <div class="wrap">
+      <div class="row">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Buscar evento, prazo, feriado..." aria-label="Buscar no calendário" autocomplete="off">
+          <button id="qClear" aria-label="Limpar busca" hidden>×</button>
+        </label>
+        <div class="seg" role="group" aria-label="Modo de visualização">
+          <button data-view="ano">Ano</button>
+          <button data-view="mes">Mês</button>
+          <button data-view="lista">Lista</button>
+        </div>
+      </div>
+      <div class="chips" id="months" role="group" aria-label="Meses"></div>
+      <div class="chips" id="cats" role="group" aria-label="Categorias"></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section id="view" aria-live="polite"></section>
+
+    <section class="notes">
+      <div class="card note">
+        <h3>Novas Oportunidades</h3>
+        <p>Os períodos destinados aos exames finais (Novas Oportunidades) não integram a contagem dos dias de trabalho acadêmico efetivo, nos termos do art. 47 da Lei nº 9.394/1996.</p>
+      </div>
+      <div class="card note">
+        <h3>Projetos e Mentorias</h3>
+        <p>Os sábados de Projetos e Mentorias são sábados letivos que podem ser computados como TDE.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Fonte:</strong> Calendário Acadêmico e Calendário de Eventos 2027 da Faculdade Donaduzzi, Anexo I da Resolução CSU nº 11/2026, de 23/10/2026. <a href="https://drive.google.com/file/d/1ztZlyFBUG73HuztzG3hHO5P6tEKgQPNk/view?usp=sharing" target="_blank" rel="noopener">Abrir o documento original</a>.</p>
+    <p>Esta página é um guia de consulta. Em caso de divergência, vale o documento oficial. Datas marcadas como "a confirmar" podem mudar.</p>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+const ANO = 2027;
+const ORIGINAL = "https://drive.google.com/file/d/1ztZlyFBUG73HuztzG3hHO5P6tEKgQPNk/view?usp=sharing";
+const MESES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const MES3 = MESES.map(m => m.slice(0,3));
+const DIAS = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+const DOW = ["D","S","T","Q","Q","S","S"];
+
+const CATS = {
+  feriado:      {nome:"Feriados e recessos",    desc:"Sem atividades letivas."},
+  letivo:       {nome:"Período letivo",         desc:"Marcos do semestre, exames finais e férias discentes."},
+  prazo:        {nome:"Prazos acadêmicos",      desc:"Datas-limite de secretaria e coordenação."},
+  docente:      {nome:"Agenda docente",         desc:"Atividades e períodos voltados aos professores."},
+  institucional:{nome:"Institucional",          desc:"Atos e datas institucionais."},
+  evento:       {nome:"Eventos acadêmicos",     desc:"Semanas acadêmicas, congressos e encontros."},
+  acao:         {nome:"Gincana e ações",        desc:"Gincana, ações de conscientização e integração."},
+  mentorias:    {nome:"Projetos e Mentorias",   desc:"Sábados letivos que podem ser computados como TDE."},
+  cpa:          {nome:"Avaliação CPA",          desc:"Avaliação Institucional da Comissão Própria de Avaliação."}
+};
+const ORDEM = Object.keys(CATS);
+const FONTES = {
+  AE:"Calendário Acadêmico e Calendário de Eventos 2027",
+  A:"Calendário Acadêmico 2027",
+  E:"Calendário de Eventos 2027"
+};
+const LETIVOS = {2:"10",3:"24",4:"23",5:"21",6:"22",7:"2 (2027/1) + 5 (2027/2)",8:"24",9:"22",10:"20",11:"21",12:"8"};
+const SEMESTRES = [
+  {nome:"1º semestre · 2027/1", ini:"02-15", fim:"07-02", dias:102},
+  {nome:"2º semestre · 2027/2", ini:"07-26", fim:"12-10", dias:100}
+];
+const TDE = "Sábado letivo que pode ser computado como TDE.";
+
+// [início, fim, categoria, título, observação, fonte]
+const RAW = [
+ ["01-01",null,"feriado","Confraternização Universal","Feriado nacional.","AE"],
+ ["01-20",null,"docente","Retorno docente","","AE"],
+ ["01-25","01-29","docente","Semana Pedagógica 2027/1","Capacitação docente.","AE"],
+
+ ["02-01","02-05","evento","Programa Summer School","","AE"],
+ ["02-03",null,"prazo","Edital de Reoferta","","AE"],
+ ["02-08","02-10","feriado","Recesso de Carnaval","","AE"],
+ ["02-12",null,"institucional","Ensaio da colação de grau","","E"],
+ ["02-13",null,"institucional","Colação de grau","","AE"],
+ ["02-15",null,"letivo","Início do período letivo 2027/1","Primeiro dia de aula do 1º semestre.","AE"],
+
+ ["03-06",null,"mentorias","Projetos e Mentorias",TDE,"AE"],
+ ["03-08",null,"acao","Lançamento da Gincana","","E"],
+ ["03-11",null,"institucional","Reunião CONSUP","","AE"],
+ ["03-12",null,"prazo","Prazo final para entrega dos planos de ensino","No Calendário Acadêmico consta como fechamento dos planos de ensino.","AE"],
+ ["03-13",null,"mentorias","Projetos e Mentorias",TDE,"AE"],
+ ["03-22",null,"prazo","Prazo final para matrícula e rematrícula","","AE"],
+ ["03-22",null,"prazo","Prazo final para aproveitamento de estudos","","AE"],
+ ["03-24",null,"acao","1ª ação da Gincana","","E"],
+ ["03-26",null,"feriado","Sexta-feira Santa","Feriado.","AE"],
+ ["03-28",null,"feriado","Páscoa","","AE"],
+ ["03-31",null,"acao","Treinamento de líderes","","E"],
+
+ ["04-02",null,"acao","Ação conjunta pelo Dia Mundial de Conscientização do Autismo","Cursos de Psicologia e Pedagogia.","E"],
+ ["04-03",null,"mentorias","Projetos e Mentorias",TDE,"AE"],
+ ["04-15",null,"acao","Ação TEA com os professores","","E"],
+ ["04-17",null,"mentorias","Projetos e Mentorias",TDE,"AE"],
+ ["04-20",null,"acao","Ação da Gincana","","E"],
+ ["04-21",null,"feriado","Tiradentes","Feriado nacional.","AE"],
+
+ ["05-01",null,"feriado","Dia do Trabalhador","Feriado nacional.","AE"],
+ ["05-05","05-07","evento","Semana Acadêmica de Engenharia de Bioprocessos e Biotecnologia","","E"],
+ ["05-08",null,"mentorias","Projetos e Mentorias",TDE,"AE"],
+ ["05-10","05-31","cpa","Avaliação Institucional CPA","O documento registra \"10 e 31/05\" e destaca os dias úteis a partir de 10/05. Aqui o período aparece de 10 a 31/05.","AE"],
+ ["05-17","05-21","evento","Semana Acadêmica dos cursos de Tecnologia","","E"],
+ ["05-18",null,"acao","Ação pelo Dia da Luta Antimanicomial","","E"],
+ ["05-20",null,"acao","Ação da Gincana: Festa das Nações","","E"],
+ ["05-20","05-21","evento","IA360","","E"],
+ ["05-22",null,"mentorias","Projetos e Mentorias",TDE,"AE"],
+ ["05-27","05-28","feriado","Corpus Christi e recesso","Feriado em 27/05 e recesso em 28/05.","AE"],
+
+ ["06-09","06-11","evento","Semana Acadêmica de Farmácia","","E"],
+ ["06-15",null,"acao","Ação da Gincana","","E"],
+ ["06-16",null,"acao","Ação alusiva ao Orgulho da Neurodiversidade","","E"],
+ ["06-22",null,"prazo","Início das rematrículas para 2027/2","","AE"],
+ ["06-30",null,"prazo","Entrega final das Carteiras de Trabalho","","E"],
+
+ ["07-02",null,"letivo","Encerramento do período letivo 2027/1","Último dia letivo do 1º semestre.","AE"],
+ ["07-02",null,"institucional","Colação de grau","Consta apenas no Calendário Acadêmico.","A"],
+ ["07-05","07-09","letivo","Novas Oportunidades","Período de exames finais. Não integra a contagem dos dias letivos.","AE"],
+ ["07-08","07-25","letivo","Férias discentes","Ressalvadas as Novas Oportunidades até 09/07.","AE"],
+ ["07-09",null,"prazo","Fechamento dos diários de classe","","AE"],
+ ["07-12","07-18","docente","Recesso docente","O Calendário Acadêmico indica 12 a 18/07. O Calendário de Eventos indica 10 a 18/07 (10 e 11 são sábado e domingo).","AE"],
+ ["07-19","07-23","docente","Semana Pedagógica 2027/2","Capacitação docente.","AE"],
+ ["07-26",null,"letivo","Início do período letivo 2027/2","Primeiro dia de aula do 2º semestre.","AE"],
+ ["07-27",null,"evento","II Conexão ODS","","E"],
+ ["07-29",null,"acao","Festa Junina","","E"],
+
+ ["08-11",null,"acao","Dia do Estudante","","E"],
+ ["08-14",null,"mentorias","Projetos e Mentorias",TDE,"AE"],
+ ["08-20",null,"prazo","Prazo final para entrega dos planos de ensino","No Calendário Acadêmico consta como fechamento dos planos de ensino.","AE"],
+ ["08-25","08-27","evento","XIX Encontro Paranaense de Psicologia","Data a confirmar.","E"],
+ ["08-26",null,"acao","Treinamento de líderes","","E"],
+ ["08-28",null,"mentorias","Projetos e Mentorias",TDE,"AE"],
+ ["08-30",null,"prazo","Prazo final para matrícula e rematrícula","","AE"],
+ ["08-30",null,"prazo","Prazo final para aproveitamento de estudos","","AE"],
+
+ ["09-06","09-07","feriado","Recesso e feriado da Independência do Brasil","Recesso em 06/09 e feriado nacional em 07/09.","AE"],
+ ["09-09",null,"acao","Dia do Administrador","","E"],
+ ["09-11",null,"mentorias","Projetos e Mentorias",TDE,"AE"],
+ ["09-13","09-17","evento","Semana Acadêmica de Administração","","E"],
+ ["09-14",null,"institucional","Reunião CONSUP","","AE"],
+ ["09-20",null,"institucional","Aniversário do Biopark","","AE"],
+ ["09-25",null,"mentorias","Projetos e Mentorias",TDE,"AE"],
+ [null,null,"evento","III Workshop de Biotecnologia","Previsto para setembro, com data a confirmar.","E",9],
+
+ ["10-09",null,"mentorias","Projetos e Mentorias",TDE,"AE"],
+ ["10-11","10-12","feriado","Recesso e feriado de Nossa Senhora Aparecida","Recesso em 11/10 e feriado nacional em 12/10.","AE"],
+ ["10-13",null,"feriado","Recesso do Dia dos Professores","","AE"],
+ ["10-14","10-15","evento","Seminário da Pedagogia","","E"],
+ ["10-16",null,"evento","Agrocomputação","","E"],
+ ["10-19","10-21","evento","V Congresso Interdisciplinar de Pesquisa e I Congresso de Extensão","","AE"],
+ ["10-23",null,"mentorias","Projetos e Mentorias",TDE,"AE"],
+
+ ["11-01","11-02","feriado","Recesso e feriado de Finados","Recesso em 01/11 e feriado nacional em 02/11.","AE"],
+ ["11-08","11-30","cpa","Avaliação Institucional CPA","O documento registra \"08 e 30/11\" e destaca os dias úteis do intervalo. Aqui o período aparece de 08 a 30/11.","AE"],
+ ["11-13",null,"mentorias","Projetos e Mentorias",TDE,"AE"],
+ ["11-15",null,"feriado","Proclamação da República","Feriado nacional.","AE"],
+ ["11-19",null,"acao","Palestra sobre Consciência Negra","","E"],
+ ["11-20",null,"feriado","Dia Nacional de Zumbi e da Consciência Negra","Feriado nacional.","AE"],
+ ["11-22",null,"prazo","Início das rematrículas para 2028/1","","AE"],
+ ["11-23",null,"acao","Ação de conscientização dos professores","","E"],
+ ["11-27",null,"mentorias","Projetos e Mentorias",TDE,"AE"],
+
+ ["12-10",null,"letivo","Encerramento do período letivo 2027/2","Último dia letivo do 2º semestre.","AE"],
+ ["12-10",null,"letivo","Início do recesso discente","Após as atividades do dia, ressalvadas as Novas Oportunidades.","AE"],
+ ["12-13","12-17","letivo","Novas Oportunidades","Período de exames finais, observado o feriado de 14/12. Não integra a contagem dos dias letivos.","AE"],
+ ["12-14",null,"feriado","Feriado municipal de Toledo","","AE"],
+ ["12-17",null,"prazo","Fechamento dos diários de classe","","AE"],
+ ["12-20","2028-01-19","docente","Férias docentes","De 20/12/2027 a 19/01/2028.","AE"],
+ ["12-25",null,"feriado","Natal","Feriado nacional.","AE"]
+];
+
+const parse = s => { if(!s) return null; const p = s.split("-").map(Number); return p.length===3 ? new Date(p[0],p[1]-1,p[2]) : new Date(ANO,p[0]-1,p[1]); };
+const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const DAY = 864e5;
+const days = (a,b) => Math.round((b-a)/DAY);
+const same = (a,b) => a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
+
+const EVENTS = RAW.map((r,i) => {
+  const s = parse(r[0]), e = parse(r[1]) || s;
+  const ev = {i, s, e, cat:r[2], t:r[3], note:r[4], src:r[5], tbd:!s, mes:s ? s.getMonth() : r[6]-1};
+  ev.id = (s ? pad(s.getMonth()+1)+pad(s.getDate()) : "tbd"+r[6]) + "-" + norm(r[3]).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
+  ev.hay = norm([r[3], r[4], CATS[r[2]].nome, s ? fmtLong(ev) : "data a confirmar " + MESES[ev.mes]].join(" "));
+  return ev;
+});
+
+function fmtLong(ev){
+  if(ev.tbd) return "Data a confirmar (" + MESES[ev.mes].toLowerCase() + ")";
+  const {s,e} = ev, m = d => MESES[d.getMonth()].toLowerCase();
+  if(same(s,e)) return `${s.getDate()} de ${m(s)} de ${s.getFullYear()}, ${DIAS[s.getDay()]}`;
+  if(s.getFullYear()!==e.getFullYear()) return `${s.getDate()} de ${m(s)} de ${s.getFullYear()} a ${e.getDate()} de ${m(e)} de ${e.getFullYear()}`;
+  if(s.getMonth()!==e.getMonth()) return `${s.getDate()} de ${m(s)} a ${e.getDate()} de ${m(e)} de ${e.getFullYear()}`;
+  return `${s.getDate()} a ${e.getDate()} de ${m(s)} de ${s.getFullYear()}`;
+}
+function fmtShort(ev){
+  if(ev.tbd) return "A confirmar";
+  const f = d => pad(d.getDate())+"/"+pad(d.getMonth()+1);
+  return same(ev.s,ev.e) ? f(ev.s) : f(ev.s)+" a "+f(ev.e) + (ev.e.getFullYear()>ANO ? "/"+ev.e.getFullYear() : "");
+}
+function dur(ev){
+  if(ev.tbd) return "";
+  if(same(ev.s,ev.e)) return DIAS[ev.s.getDay()];
+  return `${DIAS[ev.s.getDay()]} a ${DIAS[ev.e.getDay()]} · ${days(ev.s,ev.e)+1} dias corridos`;
+}
+function inMonth(ev,m){
+  if(ev.tbd) return ev.mes===m;
+  const a = new Date(ANO,m,1), b = new Date(ANO,m+1,0);
+  return ev.s<=b && ev.e>=a;
+}
+// A avaliação da CPA aparece só nos dias úteis, como no documento original.
+const onDay = (ev,d) => !ev.tbd && ev.s<=d && ev.e>=d && !(ev.cat==="cpa" && d.getDay()%6===0);
+
+// Estado
+const today = new Date(); today.setHours(0,0,0,0);
+const state = {view:"ano", month: today.getFullYear()===ANO ? today.getMonth() : 0, monthFilter:null, q:"", cats:new Set(), day:null};
+const $ = id => document.getElementById(id);
+
+function matches(ev){
+  if(state.cats.size && !state.cats.has(ev.cat)) return false;
+  if(state.q){ const terms = norm(state.q).split(/\s+/).filter(Boolean); if(!terms.every(t => ev.hay.includes(t))) return false; }
+  return true;
+}
+const sortEv = (a,b) => (a.tbd-b.tbd) || (a.s-b.s) || (a.e-b.e) || (a.i-b.i);
+function hi(text){
+  const terms = norm(state.q).split(/\s+/).filter(t => t.length>1);
+  if(!terms.length) return esc(text);
+  const n = norm(text); let out = "", i = 0;
+  while(i < text.length){
+    const t = terms.find(t => n.startsWith(t,i));
+    if(t){ out += "<mark>"+esc(text.slice(i,i+t.length))+"</mark>"; i += t.length; } else { out += esc(text[i]); i++; }
+  }
+  return out;
+}
+
+// Resumo e próximos
+function renderSummary(){
+  $("summary").innerHTML = SEMESTRES.map(s => {
+    const a = parse(s.ini), b = parse(s.fim);
+    const pct = today<a ? 0 : today>b ? 100 : Math.round(days(a,today)/days(a,b)*100);
+    const st = today<a ? `Começa em ${days(today,a)} dia${days(today,a)===1?"":"s"}` : today>b ? "Encerrado" : `Em andamento · ${pct}% concluído`;
+    return `<div class="card sem"><div class="big">${s.dias}<small>dias letivos</small></div>
+      <div class="sem-info"><h2>${s.nome}</h2><p>${pad(a.getDate())}/${pad(a.getMonth()+1)} a ${pad(b.getDate())}/${pad(b.getMonth()+1)} · ${st}</p>
+      <div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div></div></div>`;
+  }).join("");
+}
+function rel(ev){
+  if(ev.s<=today && ev.e>=today) return same(ev.s,ev.e) ? "Hoje" : "Em andamento";
+  const n = days(today,ev.s);
+  return n===1 ? "Amanhã" : n<60 ? `Em ${n} dias` : `Em ${Math.round(n/30)} meses`;
+}
+function renderNext(){
+  const list = EVENTS.filter(e => !e.tbd && e.e>=today).sort(sortEv).slice(0,4);
+  $("nextSec").hidden = !list.length;
+  $("todayLbl").textContent = "a partir de hoje, " + today.toLocaleDateString("pt-BR");
+  $("next").innerHTML = list.map(ev => `<button style="--c:var(--c-${ev.cat})" data-ev="${ev.i}">
+    <div class="when">${fmtShort(ev)}</div><div class="what">${esc(ev.t)}</div><div class="rel">${rel(ev)} · ${CATS[ev.cat].nome}</div></button>`).join("");
+}
+
+// Filtros
+function renderChips(){
+  $("months").innerHTML = `<button class="chip" data-m="all" aria-pressed="${state.view==="ano"||(state.view==="lista"&&state.monthFilter===null)}">Ano todo</button>` +
+    MESES.map((m,i) => `<button class="chip" data-m="${i}" aria-pressed="${(state.view==="mes"&&state.month===i)||(state.view==="lista"&&state.monthFilter===i)}">${m}</button>`).join("");
+  $("cats").innerHTML = ORDEM.map(k => {
+    const n = EVENTS.filter(e => e.cat===k).length;
+    return `<button class="chip cat" style="--c:var(--c-${k})" data-c="${k}" aria-pressed="${state.cats.has(k)}" title="${esc(CATS[k].desc)}"><span class="dot"></span>${CATS[k].nome} <span class="n">${n}</span></button>`;
+  }).join("") + (state.cats.size ? `<button class="chip" data-c="clear">Limpar filtros</button>` : "");
+  document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.view===state.view));
+  $("qClear").hidden = !state.q;
+}
+
+// Visões
+function evRow(ev){
+  let d;
+  if(ev.tbd) d = `<b class="rng">?</b><span>${MES3[ev.mes]}</span>`;
+  else if(same(ev.s,ev.e)) d = `<b>${pad(ev.s.getDate())}</b><span>${MES3[ev.s.getMonth()]}</span>`;
+  else d = `<b class="rng">${pad(ev.s.getDate())} a ${pad(ev.e.getDate())}</b><span>${MES3[ev.s.getMonth()]}${ev.s.getMonth()!==ev.e.getMonth() ? " a "+MES3[ev.e.getMonth()] : ""}</span>`;
+  const meta = [ev.tbd ? "Data a confirmar" : dur(ev), ev.note].filter(Boolean).join(" · ");
+  return `<button class="ev" style="--c:var(--c-${ev.cat})" data-ev="${ev.i}">
+    <div class="date">${d}</div><div><div class="t">${hi(ev.t)}</div><div class="m">${hi(meta)}</div></div>
+    <span class="tag">${CATS[ev.cat].nome}</span></button>`;
+}
+function dayClass(d, evs){
+  const top = ORDEM.find(k => evs.some(e => e.cat===k));
+  return {top, solid: top==="feriado"};
+}
+function miniMonth(m){
+  const first = new Date(ANO,m,1), n = new Date(ANO,m+1,0).getDate();
+  const evs = EVENTS.filter(e => inMonth(e,m) && matches(e));
+  let h = DOW.map(d => `<div class="dow">${d}</div>`).join("") + "<span></span>".repeat(first.getDay());
+  for(let d=1; d<=n; d++){
+    const dt = new Date(ANO,m,d), de = evs.filter(e => onDay(e,dt)), we = dt.getDay()%6===0;
+    const {top,solid} = dayClass(dt,de);
+    const cls = ["d", we&&"we", de.length&&"has", solid&&"solid", same(dt,today)&&"today"].filter(Boolean).join(" ");
+    const label = `${d} de ${MESES[m]}` + (de.length ? ": " + de.map(e => e.t).join("; ") : "");
+    h += `<button class="${cls}" ${top?`style="--c:var(--c-${top})"`:""} data-day="${m}-${d}" title="${esc(label)}" aria-label="${esc(label)}">${d}${de.length>1?"<i></i>":""}</button>`;
+  }
+  const total = evs.length;
+  return `<div class="card mini"><button class="mini-head" data-m="${m}"><b>${MESES[m]}</b><span>${total} evento${total===1?"":"s"}</span></button><div class="grid7">${h}</div></div>`;
+}
+function renderYear(){
+  return `<h2 class="sec-title">Visão do ano <small>toque em um mês ou em um dia para ver os detalhes</small></h2>
+    <div class="year">${MESES.map((_,m) => miniMonth(m)).join("")}</div>`;
+}
+function renderMonth(){
+  const m = state.month, first = new Date(ANO,m,1), n = new Date(ANO,m+1,0).getDate();
+  const evs = EVENTS.filter(e => inMonth(e,m) && matches(e)).sort(sortEv);
+  let cells = `<div class="cell out"></div>`.repeat(first.getDay());
+  for(let d=1; d<=n; d++){
+    const dt = new Date(ANO,m,d), de = evs.filter(e => onDay(e,dt)), we = dt.getDay()%6===0;
+    const cls = ["cell", we&&"we", same(dt,today)&&"today", state.day===d&&"sel"].filter(Boolean).join(" ");
+    cells += `<div class="${cls}"><button class="num" data-day="${m}-${d}" aria-label="${d} de ${MESES[m]}, ${de.length} evento${de.length===1?"":"s"}">${d}</button>` +
+      de.slice(0,3).map(e => `<button class="pill" style="--c:var(--c-${e.cat})" data-ev="${e.i}" title="${esc(e.t)}">${esc(e.t)}</button>`).join("") +
+      (de.length>3 ? `<span class="more">+${de.length-3}</span>` : "") +
+      `<div class="dots">${de.slice(0,4).map(e => `<span class="dot" style="--c:var(--c-${e.cat})"></span>`).join("")}</div></div>`;
+  }
+  const tail = (7 - (first.getDay()+n)%7)%7;
+  cells += `<div class="cell out"></div>`.repeat(tail);
+  let list = evs, title = `Eventos de ${MESES[m].toLowerCase()}`;
+  if(state.day){ const dt = new Date(ANO,m,state.day); list = evs.filter(e => onDay(e,dt)); title = `${state.day} de ${MESES[m].toLowerCase()}, ${DIAS[dt.getDay()]}`; }
+  return `<div class="month-head">
+      <button class="nav" data-step="-1" aria-label="Mês anterior" ${m===0?"disabled":""}>‹</button>
+      <h2>${MESES[m]}</h2>
+      <button class="nav" data-step="1" aria-label="Próximo mês" ${m===11?"disabled":""}>›</button>
+      ${LETIVOS[m+1] ? `<span class="badge">Dias letivos: ${LETIVOS[m+1]}</span>` : `<span class="badge">Sem dias letivos</span>`}
+    </div>
+    <div class="card big-grid"><div class="grid7">${["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"].map(d => `<div class="dow">${d}</div>`).join("")}</div><div class="cells">${cells}</div></div>
+    <div class="list-head"><h3>${title}</h3>${state.day ? `<button class="linkbtn" data-day="clear">Ver o mês inteiro</button>` : `<span>${list.length} evento${list.length===1?"":"s"}</span>`}</div>
+    <div class="events">${list.length ? list.map(evRow).join("") : `<div class="empty">Nenhum evento ${state.day ? "neste dia" : "neste mês"}${state.cats.size||state.q ? " com os filtros atuais" : ""}.</div>`}</div>`;
+}
+function renderList(){
+  const all = EVENTS.filter(matches).sort(sortEv);
+  let h = "", total = 0;
+  for(let m=0; m<12; m++){
+    if(state.monthFilter!==null && state.monthFilter!==m) continue;
+    const evs = all.filter(e => e.tbd ? e.mes===m : (e.s.getMonth()===m || (state.monthFilter===m && inMonth(e,m))));
+    if(!evs.length) continue;
+    total += evs.length;
+    h += `<div class="list-head"><h3>${MESES[m]}</h3><span>${evs.length} evento${evs.length===1?"":"s"}${LETIVOS[m+1] ? " · dias letivos: "+LETIVOS[m+1] : ""}</span></div><div class="events">${evs.map(evRow).join("")}</div>`;
+  }
+  const what = state.q ? `Resultados para "${esc(state.q)}"` : "Todos os eventos";
+  return `<h2 class="sec-title">${what} <small>${total} encontrado${total===1?"":"s"}</small></h2>` +
+    (h || `<div class="empty">Nada encontrado. Tente outro termo ou limpe os filtros.</div>`);
+}
+function render(){
+  renderChips();
+  $("view").innerHTML = state.view==="ano" ? renderYear() : state.view==="mes" ? renderMonth() : renderList();
+}
+
+// Detalhe
+function gcal(ev){
+  const f = d => d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+  const end = new Date(ev.e); end.setDate(end.getDate()+1);
+  const p = new URLSearchParams({action:"TEMPLATE", text:ev.t+" · Faculdade Donaduzzi", dates:f(ev.s)+"/"+f(end), details:[ev.note,"Calendário Acadêmico 2027 da Faculdade Donaduzzi."].filter(Boolean).join(" ")});
+  return "https://calendar.google.com/calendar/render?"+p;
+}
+function ics(list){
+  const f = d => d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+  const x = s => s.replace(/\\/g,"\\\\").replace(/([,;])/g,"\\$1").replace(/\n/g,"\\n");
+  const L = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Faculdade Donaduzzi//Calendario Academico 2027//PT","CALSCALE:GREGORIAN","X-WR-CALNAME:Calendário Acadêmico 2027"];
+  list.filter(e => !e.tbd).forEach(ev => {
+    const end = new Date(ev.e); end.setDate(end.getDate()+1);
+    L.push("BEGIN:VEVENT","UID:"+ev.id+"@calendario-academico-2027","DTSTAMP:20261023T000000Z","DTSTART;VALUE=DATE:"+f(ev.s),"DTEND;VALUE=DATE:"+f(end),
+      "SUMMARY:"+x(ev.t),"DESCRIPTION:"+x([ev.note,CATS[ev.cat].nome+".","Fonte: "+FONTES[ev.src]+"."].filter(Boolean).join(" ")),"CATEGORIES:"+x(CATS[ev.cat].nome),"TRANSP:TRANSPARENT","END:VEVENT");
+  });
+  L.push("END:VCALENDAR");
+  return L.join("\r\n");
+}
+function download(name, text){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text],{type:"text/calendar;charset=utf-8"}));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function toast(msg){ const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2200); }
+
+function openEvent(ev, push=true){
+  const sem = ev.tbd ? null : SEMESTRES.find(s => ev.s>=parse(s.ini) && ev.s<=parse(s.fim));
+  const d = $("dlg");
+  d.style.setProperty("--c", `var(--c-${ev.cat})`);
+  d.innerHTML = `<div class="dlg-top">
+      <button class="x" data-close aria-label="Fechar">×</button>
+      <span class="tag">${CATS[ev.cat].nome}</span>
+      <h2 id="dlgTitle">${esc(ev.t)}</h2>
+      <div class="when">${fmtLong(ev)}</div>
+      ${!ev.tbd && !same(ev.s,ev.e) ? `<div class="sub">${dur(ev)}</div>` : ""}
+    </div>
+    <div class="dlg-body">
+      ${ev.note ? `<p>${esc(ev.note)}</p>` : ""}
+      <dl>
+        <dt>Categoria</dt><dd>${CATS[ev.cat].nome}. ${CATS[ev.cat].desc}</dd>
+        <dt>Período</dt><dd>${sem ? sem.nome : ev.tbd ? "A confirmar" : "Fora do período letivo"}</dd>
+        ${!ev.tbd ? `<dt>Situação</dt><dd>${ev.e<today ? "Já realizado" : rel(ev)}</dd>` : ""}
+        <dt>Fonte</dt><dd><a href="${ORIGINAL}" target="_blank" rel="noopener">${FONTES[ev.src]}</a></dd>
+      </dl>
+    </div>
+    <div class="dlg-actions">
+      ${ev.tbd ? "" : `<a class="btn primary" href="${gcal(ev)}" target="_blank" rel="noopener">Google Agenda</a><button class="btn" data-ics="${ev.i}">Baixar .ics</button>`}
+      <button class="btn" data-copy="${ev.id}">Copiar link</button>
+      ${ev.tbd ? "" : `<button class="btn" data-goto="${ev.s.getMonth()}-${ev.s.getDate()}">Ver no mês</button>`}
+    </div>`;
+  if(!d.open) d.showModal();
+  if(push) history.replaceState(null,"","#"+ev.id);
+}
+function closeDlg(){ const d = $("dlg"); if(d.open) d.close(); }
+$("dlg").addEventListener("close", () => { if(location.hash) history.replaceState(null,"",location.pathname+location.search); });
+$("dlg").addEventListener("click", e => {
+  const t = e.target;
+  if(t===e.currentTarget || t.closest("[data-close]")) return closeDlg();
+  const b = t.closest("button"); if(!b) return;
+  if(b.dataset.ics){ const ev = EVENTS[+b.dataset.ics]; download(ev.id+".ics", ics([ev])); toast("Arquivo de agenda baixado"); }
+  if(b.dataset.copy){
+    const url = location.origin+location.pathname+"#"+b.dataset.copy;
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast("Link copiado"), () => prompt("Copie o link:", url));
+  }
+  if(b.dataset.goto){ const [m,d] = b.dataset.goto.split("-").map(Number); closeDlg(); goMonth(m,d); }
+});
+
+function goMonth(m, day=null){
+  state.view = "mes"; state.month = m; state.day = day; render();
+  document.querySelector(".toolbar").scrollIntoView({block:"start"});
+}
+
+// Interações
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-ev],[data-m],[data-c],[data-view],[data-day],[data-step]");
+  if(!t || t.closest("dialog")) return;
+  const ds = t.dataset;
+  if(ds.ev!==undefined) return openEvent(EVENTS[+ds.ev]);
+  if(ds.view){ state.view = ds.view; state.day = null; if(ds.view!=="lista") state.monthFilter = null; return render(); }
+  if(ds.m!==undefined){
+    if(ds.m==="all"){ state.monthFilter = null; state.day = null; if(state.view==="mes") state.view = "ano"; return render(); }
+    const m = +ds.m;
+    if(state.view==="lista"){ state.monthFilter = state.monthFilter===m ? null : m; return render(); }
+    return goMonth(m);
+  }
+  if(ds.c){ ds.c==="clear" ? state.cats.clear() : state.cats.has(ds.c) ? state.cats.delete(ds.c) : state.cats.add(ds.c); return render(); }
+  if(ds.step){ state.month = Math.min(11,Math.max(0,state.month + +ds.step)); state.day = null; return render(); }
+  if(ds.day){
+    if(ds.day==="clear"){ state.day = null; return render(); }
+    const [m,d] = ds.day.split("-").map(Number);
+    if(state.view==="ano"){
+      const evs = EVENTS.filter(x => onDay(x,new Date(ANO,m,d)) && matches(x));
+      if(evs.length===1) return openEvent(evs[0]);
+      return goMonth(m,d);
+    }
+    state.day = state.day===d ? null : d; return render();
+  }
+});
+let prevView = "ano";
+$("q").addEventListener("input", e => {
+  const had = !!state.q; state.q = e.target.value.trim();
+  if(state.q && !had){ prevView = state.view; state.view = "lista"; state.monthFilter = null; }
+  if(!state.q && had && state.view==="lista") state.view = prevView;
+  render();
+});
+$("qClear").addEventListener("click", () => { $("q").value = ""; $("q").dispatchEvent(new Event("input")); $("q").focus(); });
+$("icsAll").addEventListener("click", () => { download("calendario-academico-2027.ics", ics(EVENTS)); toast("Arquivo baixado. Abra-o para importar na sua agenda."); });
+$("printBtn").addEventListener("click", () => { state.view = "lista"; state.monthFilter = null; render(); setTimeout(() => print(), 50); });
+document.addEventListener("keydown", e => {
+  if(e.key==="/" && !/input|textarea/i.test(document.activeElement.tagName)){ e.preventDefault(); $("q").focus(); }
+  if(state.view==="mes" && !$("dlg").open && document.activeElement!==$("q")){
+    if(e.key==="ArrowLeft" && state.month>0){ state.month--; state.day = null; render(); }
+    if(e.key==="ArrowRight" && state.month<11){ state.month++; state.day = null; render(); }
+  }
+});
+function fromHash(){
+  const id = decodeURIComponent(location.hash.slice(1)); if(!id) return;
+  const ev = EVENTS.find(e => e.id===id); if(ev) openEvent(ev,false);
+}
+window.addEventListener("hashchange", fromHash);
+
+renderSummary(); renderNext(); render(); fromHash();
+</script>
+</body>
+</html>
