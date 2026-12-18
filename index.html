@@ -37,6 +37,9 @@ a{color:var(--brand)}
 /* Cabeçalho */
 .hero{background:linear-gradient(135deg,#5d1620 0%,#7a1f2b 55%,#a23645 100%);color:#fff;padding:44px 0 76px;position:relative;overflow:hidden}
 .hero::after{content:"2027";position:absolute;right:-12px;bottom:-64px;font:700 240px/1 var(--serif);color:rgba(255,255,255,.07);letter-spacing:-8px;pointer-events:none}
+.logo{display:inline-block;background:#fff;border-radius:14px;padding:12px 18px;margin:0 0 22px;box-shadow:0 6px 20px rgba(0,0,0,.18);position:relative;z-index:1}
+.logo img{display:block;height:52px;width:auto}
+@media (max-width:680px){.logo img{height:40px}}
 .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin:0 0 10px}
 .hero h1{font:700 clamp(32px,6vw,54px)/1.05 var(--serif);margin:0 0 12px;letter-spacing:-.01em}
 .hero p.lead{max-width:640px;margin:0 0 20px;opacity:.92;font-size:17px}
@@ -194,7 +197,7 @@ footer p{margin:0 0 8px;max-width:780px}
 @media (max-width:480px){.year{grid-template-columns:1fr}.next{grid-template-columns:1fr}.seg button{padding:7px 11px}}
 @media print{
   .toolbar,.hero-actions,.next-sec,dialog,.toast,.nav{display:none!important}
-  .hero{background:none;color:#000;padding:0 0 10px}.hero::after{display:none}
+  .hero{background:none;color:#000;padding:0 0 10px}.logo{box-shadow:none;padding:0}.hero::after{display:none}
   .summary{margin-top:0}.card,.ev{box-shadow:none;break-inside:avoid}
   body{background:#fff}
 }
@@ -205,7 +208,8 @@ footer p{margin:0 0 8px;max-width:780px}
 
 <header class="hero">
   <div class="wrap">
-    <p class="eyebrow">Faculdade Donaduzzi · Biopark · Toledo/PR</p>
+    <div class="logo"><img src="logo-faculdade-donaduzzi.png" alt="Faculdade Donaduzzi" width="720" height="202"></div>
+    <p class="eyebrow">Biopark · Toledo/PR</p>
     <h1>Calendário Acadêmico 2027</h1>
     <p class="lead">Período letivo, feriados, prazos, eventos e atividades do ano em um só lugar. Baseado no calendário oficial aprovado pela Resolução CSU nº 11/2026.</p>
     <div class="hero-actions">
