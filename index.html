@@ -180,6 +180,12 @@ dialog::backdrop{background:rgba(30,10,14,.55);backdrop-filter:blur(3px)}
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 14px;font-size:14.5px}
 dt{color:var(--muted)}
 dd{margin:0}
+.sub-list{display:grid;gap:8px;margin-bottom:12px}
+.sub-opt{display:block;padding:12px 40px 12px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);position:relative;background:var(--surface)}
+.sub-opt:hover{border-color:var(--brand);background:var(--surface-2)}
+.sub-opt::after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--brand)}
+.sub-opt b{display:block;font-size:15.5px}
+.sub-opt span,.sub-foot{font-size:13.5px;color:var(--muted)}
 .dlg-actions{display:flex;flex-wrap:wrap;gap:8px;padding:14px 24px 22px;border-top:1px solid var(--line)}
 .dlg-actions .btn{font-size:13.5px;padding:8px 14px}
 
@@ -234,7 +240,7 @@ footer p{margin:0 0 8px;max-width:780px}
       </a>
       <button class="btn" id="icsAll">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>
-        Adicionar tudo à minha agenda
+        Adicionar à minha agenda
       </button>
       <button class="btn" id="printBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg>
@@ -304,6 +310,8 @@ footer p{margin:0 0 8px;max-width:780px}
 <script>
 "use strict";
 const ANO = 2027;
+const ICS_URL = "https://tampelini.github.io/calendario-academico-2027/calendario-academico-2027.ics";
+const CAL_NOME = "Calendário Acadêmico 2027 · Faculdade Donaduzzi";
 const ORIGINAL = "https://drive.google.com/file/d/1ztZlyFBUG73HuztzG3hHO5P6tEKgQPNk/view?usp=sharing";
 const MESES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
 const MES3 = MESES.map(m => m.slice(0,3));
@@ -706,6 +714,10 @@ $("dlg").addEventListener("click", e => {
     const url = location.origin+location.pathname+"#"+b.dataset.copy;
     (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast("Link copiado"), () => prompt("Copie o link:", url));
   }
+  if(b.dataset.copyurl){
+    const url = b.dataset.copyurl;
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast("Endereço copiado"), () => prompt("Copie o endereço:", url));
+  }
   if(b.dataset.goto){ const [m,d] = b.dataset.goto.split("-").map(Number); closeDlg(); goMonth(m,d); }
 });
 
@@ -748,7 +760,34 @@ $("q").addEventListener("input", e => {
   render();
 });
 $("qClear").addEventListener("click", () => { $("q").value = ""; $("q").dispatchEvent(new Event("input")); $("q").focus(); });
-$("icsAll").addEventListener("click", () => { download("calendario-academico-2027.ics", ics(EVENTS)); toast("Arquivo baixado. Abra-o para importar na sua agenda."); });
+function openSubscribe(){
+  const q = "?url=" + encodeURIComponent(ICS_URL) + "&name=" + encodeURIComponent(CAL_NOME);
+  const webcal = ICS_URL.replace(/^https:/, "webcal:");
+  const op = (href, t, d, ext=true) => `<a class="sub-opt" href="${href}" ${ext ? 'target="_blank" rel="noopener"' : ""}><b>${t}</b><span>${d}</span></a>`;
+  const d = $("dlg");
+  d.style.setProperty("--c", "var(--brand)");
+  d.innerHTML = `<div class="dlg-top">
+      <button class="x" data-close aria-label="Fechar">×</button>
+      <span class="tag">Agenda</span>
+      <h2 id="dlgTitle">Adicionar à minha agenda</h2>
+      <div class="sub">Assine o calendário: ele aparece como uma agenda separada e se atualiza sozinho quando alguma data mudar.</div>
+    </div>
+    <div class="dlg-body">
+      <div class="sub-list">
+        ${op("https://outlook.office.com/calendar/0/addfromweb" + q, "Outlook da faculdade (Microsoft 365)", "Conta institucional ou corporativa. Abra, confira o nome e clique em Importar.")}
+        ${op("https://outlook.live.com/calendar/0/addfromweb" + q, "Outlook pessoal", "Contas outlook.com, hotmail.com ou live.com.")}
+        ${op("https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(webcal), "Google Agenda", "Abra no computador e confirme em Adicionar.")}
+        ${op(webcal, "iPhone, Mac e outros aplicativos", "Abre o aplicativo de agenda do aparelho para assinar.", false)}
+      </div>
+      <p class="sub-foot">No Outlook, as mudanças podem levar algumas horas para aparecer. Para remover depois, basta excluir a agenda "Calendário Acadêmico 2027".</p>
+    </div>
+    <div class="dlg-actions">
+      <button class="btn" data-copyurl="${ICS_URL}">Copiar endereço da agenda</button>
+      <a class="btn" href="calendario-academico-2027.ics" download>Baixar arquivo .ics</a>
+    </div>`;
+  if(!d.open) d.showModal();
+}
+$("icsAll").addEventListener("click", openSubscribe);
 $("printBtn").addEventListener("click", () => { state.view = "lista"; state.monthFilter = null; render(); setTimeout(() => print(), 50); });
 document.addEventListener("keydown", e => {
   if(e.key==="/" && !/input|textarea/i.test(document.activeElement.tagName)){ e.preventDefault(); $("q").focus(); }

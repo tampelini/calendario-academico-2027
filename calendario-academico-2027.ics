@@ -1,0 +1,1036 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Faculdade Donaduzzi//Calendario Academico 2027//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Calendário Acadêmico 2027 · Faculdade Donaduzzi
+X-WR-TIMEZONE:America/Sao_Paulo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:0101-confraternizacao-universal@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Confraternização Universal
+DESCRIPTION:Feriado nacional. Feriados e recessos. Fonte: Calendário Acad
+ êmico e Calendário de Eventos 2027. https://tampelini.github.io/calendar
+ io-academico-2027/
+CATEGORIES:Feriados e recessos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0120-retorno-docente@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Retorno docente
+DESCRIPTION:Agenda docente. Fonte: Calendário Acadêmico e Calendário de 
+ Eventos 2027. https://tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Agenda docente
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0125-semana-pedagogica-2027-1@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270130
+SUMMARY:Semana Pedagógica 2027/1
+DESCRIPTION:Capacitação docente. Agenda docente. Fonte: Calendário Acad
+ êmico e Calendário de Eventos 2027. https://tampelini.github.io/calendar
+ io-academico-2027/
+CATEGORIES:Agenda docente
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0201-programa-summer-school@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270206
+SUMMARY:Programa Summer School
+DESCRIPTION:Eventos acadêmicos. Fonte: Calendário Acadêmico e Calendári
+ o de Eventos 2027. https://tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Eventos acadêmicos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0203-edital-de-reoferta@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:Edital de Reoferta
+DESCRIPTION:Prazos acadêmicos. Fonte: Calendário Acadêmico e Calendário
+  de Eventos 2027. https://tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Prazos acadêmicos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0208-recesso-de-carnaval@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270211
+SUMMARY:Recesso de Carnaval
+DESCRIPTION:Feriados e recessos. Fonte: Calendário Acadêmico e Calendári
+ o de Eventos 2027. https://tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Feriados e recessos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0212-ensaio-da-colacao-de-grau@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Ensaio da colação de grau
+DESCRIPTION:Institucional. Fonte: Calendário de Eventos 2027. https://tamp
+ elini.github.io/calendario-academico-2027/
+CATEGORIES:Institucional
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0213-colacao-de-grau@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:Colação de grau
+DESCRIPTION:Institucional. Fonte: Calendário Acadêmico e Calendário de E
+ ventos 2027. https://tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Institucional
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0215-inicio-do-periodo-letivo-2027-1@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Início do período letivo 2027/1
+DESCRIPTION:Primeiro dia de aula do 1º semestre. Período letivo. Fonte: C
+ alendário Acadêmico e Calendário de Eventos 2027. https://tampelini.git
+ hub.io/calendario-academico-2027/
+CATEGORIES:Período letivo
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0306-projetos-e-mentorias@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:Projetos e Mentorias
+DESCRIPTION:Sábado letivo que pode ser computado como TDE. Projetos e Ment
+ orias. Fonte: Calendário Acadêmico e Calendário de Eventos 2027. https:
+ //tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Projetos e Mentorias
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0308-lancamento-da-gincana@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:Lançamento da Gincana
+DESCRIPTION:Gincana e ações. Fonte: Calendário de Eventos 2027. https://
+ tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Gincana e ações
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0311-reuniao-consup@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:Reunião CONSUP
+DESCRIPTION:Institucional. Fonte: Calendário Acadêmico e Calendário de E
+ ventos 2027. https://tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Institucional
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0312-prazo-final-para-entrega-dos-planos-de-e@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:Prazo final para entrega dos planos de ensino
+DESCRIPTION:No Calendário Acadêmico consta como fechamento dos planos de 
+ ensino. Prazos acadêmicos. Fonte: Calendário Acadêmico e Calendário de
+  Eventos 2027. https://tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Prazos acadêmicos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0313-projetos-e-mentorias@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:Projetos e Mentorias
+DESCRIPTION:Sábado letivo que pode ser computado como TDE. Projetos e Ment
+ orias. Fonte: Calendário Acadêmico e Calendário de Eventos 2027. https:
+ //tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Projetos e Mentorias
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0322-prazo-final-para-matricula-e-rematricula@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:Prazo final para matrícula e rematrícula
+DESCRIPTION:Prazos acadêmicos. Fonte: Calendário Acadêmico e Calendário
+  de Eventos 2027. https://tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Prazos acadêmicos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0322-prazo-final-para-aproveitamento-de-estud@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:Prazo final para aproveitamento de estudos
+DESCRIPTION:Prazos acadêmicos. Fonte: Calendário Acadêmico e Calendário
+  de Eventos 2027. https://tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Prazos acadêmicos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0324-1-acao-da-gincana@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270324
+DTEND;VALUE=DATE:20270325
+SUMMARY:1ª ação da Gincana
+DESCRIPTION:Gincana e ações. Fonte: Calendário de Eventos 2027. https://
+ tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Gincana e ações
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0326-sexta-feira-santa@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:Sexta-feira Santa
+DESCRIPTION:Feriado. Feriados e recessos. Fonte: Calendário Acadêmico e C
+ alendário de Eventos 2027. https://tampelini.github.io/calendario-academi
+ co-2027/
+CATEGORIES:Feriados e recessos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0328-pascoa@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:Páscoa
+DESCRIPTION:Feriados e recessos. Fonte: Calendário Acadêmico e Calendári
+ o de Eventos 2027. https://tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Feriados e recessos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0331-treinamento-de-lideres@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270331
+DTEND;VALUE=DATE:20270401
+SUMMARY:Treinamento de líderes
+DESCRIPTION:Gincana e ações. Fonte: Calendário de Eventos 2027. https://
+ tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Gincana e ações
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0402-acao-conjunta-pelo-dia-mundial-de-consci@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270403
+SUMMARY:Ação conjunta pelo Dia Mundial de Conscientização do Autismo
+DESCRIPTION:Cursos de Psicologia e Pedagogia. Gincana e ações. Fonte: Cal
+ endário de Eventos 2027. https://tampelini.github.io/calendario-academico
+ -2027/
+CATEGORIES:Gincana e ações
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0403-projetos-e-mentorias@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:Projetos e Mentorias
+DESCRIPTION:Sábado letivo que pode ser computado como TDE. Projetos e Ment
+ orias. Fonte: Calendário Acadêmico e Calendário de Eventos 2027. https:
+ //tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Projetos e Mentorias
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0415-acao-tea-com-os-professores@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Ação TEA com os professores
+DESCRIPTION:Gincana e ações. Fonte: Calendário de Eventos 2027. https://
+ tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Gincana e ações
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0417-projetos-e-mentorias@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:Projetos e Mentorias
+DESCRIPTION:Sábado letivo que pode ser computado como TDE. Projetos e Ment
+ orias. Fonte: Calendário Acadêmico e Calendário de Eventos 2027. https:
+ //tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Projetos e Mentorias
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0420-acao-da-gincana@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:Ação da Gincana
+DESCRIPTION:Gincana e ações. Fonte: Calendário de Eventos 2027. https://
+ tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Gincana e ações
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0421-tiradentes@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270421
+DTEND;VALUE=DATE:20270422
+SUMMARY:Tiradentes
+DESCRIPTION:Feriado nacional. Feriados e recessos. Fonte: Calendário Acad
+ êmico e Calendário de Eventos 2027. https://tampelini.github.io/calendar
+ io-academico-2027/
+CATEGORIES:Feriados e recessos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0501-dia-do-trabalhador@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Dia do Trabalhador
+DESCRIPTION:Feriado nacional. Feriados e recessos. Fonte: Calendário Acad
+ êmico e Calendário de Eventos 2027. https://tampelini.github.io/calendar
+ io-academico-2027/
+CATEGORIES:Feriados e recessos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0505-semana-academica-de-engenharia-de-biopro@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270505
+DTEND;VALUE=DATE:20270508
+SUMMARY:Semana Acadêmica de Engenharia de Bioprocessos e Biotecnologia
+DESCRIPTION:Eventos acadêmicos. Fonte: Calendário de Eventos 2027. https:
+ //tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Eventos acadêmicos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0508-projetos-e-mentorias@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:Projetos e Mentorias
+DESCRIPTION:Sábado letivo que pode ser computado como TDE. Projetos e Ment
+ orias. Fonte: Calendário Acadêmico e Calendário de Eventos 2027. https:
+ //tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Projetos e Mentorias
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0510-avaliacao-institucional-cpa@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270601
+SUMMARY:Avaliação Institucional CPA
+DESCRIPTION:O documento registra "10 e 31/05" e destaca os dias úteis a pa
+ rtir de 10/05. Aqui o período aparece de 10 a 31/05. Avaliação CPA. Fon
+ te: Calendário Acadêmico e Calendário de Eventos 2027. https://tampelin
+ i.github.io/calendario-academico-2027/
+CATEGORIES:Avaliação CPA
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0517-semana-academica-dos-cursos-de-tecnologi@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270522
+SUMMARY:Semana Acadêmica dos cursos de Tecnologia
+DESCRIPTION:Eventos acadêmicos. Fonte: Calendário de Eventos 2027. https:
+ //tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Eventos acadêmicos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0518-acao-pelo-dia-da-luta-antimanicomial@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270519
+SUMMARY:Ação pelo Dia da Luta Antimanicomial
+DESCRIPTION:Gincana e ações. Fonte: Calendário de Eventos 2027. https://
+ tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Gincana e ações
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0520-acao-da-gincana-festa-das-nacoes@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:Ação da Gincana: Festa das Nações
+DESCRIPTION:Gincana e ações. Fonte: Calendário de Eventos 2027. https://
+ tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Gincana e ações
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0520-ia360@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270522
+SUMMARY:IA360
+DESCRIPTION:Eventos acadêmicos. Fonte: Calendário de Eventos 2027. https:
+ //tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Eventos acadêmicos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0522-projetos-e-mentorias@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+SUMMARY:Projetos e Mentorias
+DESCRIPTION:Sábado letivo que pode ser computado como TDE. Projetos e Ment
+ orias. Fonte: Calendário Acadêmico e Calendário de Eventos 2027. https:
+ //tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Projetos e Mentorias
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0527-corpus-christi-e-recesso@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270529
+SUMMARY:Corpus Christi e recesso
+DESCRIPTION:Feriado em 27/05 e recesso em 28/05. Feriados e recessos. Fonte
+ : Calendário Acadêmico e Calendário de Eventos 2027. https://tampelini.
+ github.io/calendario-academico-2027/
+CATEGORIES:Feriados e recessos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0609-semana-academica-de-farmacia@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270609
+DTEND;VALUE=DATE:20270612
+SUMMARY:Semana Acadêmica de Farmácia
+DESCRIPTION:Eventos acadêmicos. Fonte: Calendário de Eventos 2027. https:
+ //tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Eventos acadêmicos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0615-acao-da-gincana@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+SUMMARY:Ação da Gincana
+DESCRIPTION:Gincana e ações. Fonte: Calendário de Eventos 2027. https://
+ tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Gincana e ações
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0616-acao-alusiva-ao-orgulho-da-neurodiversid@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270616
+DTEND;VALUE=DATE:20270617
+SUMMARY:Ação alusiva ao Orgulho da Neurodiversidade
+DESCRIPTION:Gincana e ações. Fonte: Calendário de Eventos 2027. https://
+ tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Gincana e ações
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0622-inicio-das-rematriculas-para-2027-2@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270622
+DTEND;VALUE=DATE:20270623
+SUMMARY:Início das rematrículas para 2027/2
+DESCRIPTION:Prazos acadêmicos. Fonte: Calendário Acadêmico e Calendário
+  de Eventos 2027. https://tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Prazos acadêmicos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0630-entrega-final-das-carteiras-de-trabalho@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Entrega final das Carteiras de Trabalho
+DESCRIPTION:Prazos acadêmicos. Fonte: Calendário de Eventos 2027. https:/
+ /tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Prazos acadêmicos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0702-encerramento-do-periodo-letivo-2027-1@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270702
+DTEND;VALUE=DATE:20270703
+SUMMARY:Encerramento do período letivo 2027/1
+DESCRIPTION:Último dia letivo do 1º semestre. Período letivo. Fonte: Cal
+ endário Acadêmico e Calendário de Eventos 2027. https://tampelini.githu
+ b.io/calendario-academico-2027/
+CATEGORIES:Período letivo
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0702-colacao-de-grau@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270702
+DTEND;VALUE=DATE:20270703
+SUMMARY:Colação de grau
+DESCRIPTION:Consta apenas no Calendário Acadêmico. Institucional. Fonte: 
+ Calendário Acadêmico 2027. https://tampelini.github.io/calendario-academ
+ ico-2027/
+CATEGORIES:Institucional
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0705-novas-oportunidades@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270705
+DTEND;VALUE=DATE:20270710
+SUMMARY:Novas Oportunidades
+DESCRIPTION:Período de exames finais. Não integra a contagem dos dias let
+ ivos. Período letivo. Fonte: Calendário Acadêmico e Calendário de Even
+ tos 2027. https://tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Período letivo
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0708-ferias-discentes@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270708
+DTEND;VALUE=DATE:20270726
+SUMMARY:Férias discentes
+DESCRIPTION:Ressalvadas as Novas Oportunidades até 09/07. Período letivo.
+  Fonte: Calendário Acadêmico e Calendário de Eventos 2027. https://tamp
+ elini.github.io/calendario-academico-2027/
+CATEGORIES:Período letivo
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0709-fechamento-dos-diarios-de-classe@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270709
+DTEND;VALUE=DATE:20270710
+SUMMARY:Fechamento dos diários de classe
+DESCRIPTION:Prazos acadêmicos. Fonte: Calendário Acadêmico e Calendário
+  de Eventos 2027. https://tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Prazos acadêmicos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0712-recesso-docente@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270712
+DTEND;VALUE=DATE:20270719
+SUMMARY:Recesso docente
+DESCRIPTION:O Calendário Acadêmico indica 12 a 18/07. O Calendário de Ev
+ entos indica 10 a 18/07 (10 e 11 são sábado e domingo). Agenda docente. 
+ Fonte: Calendário Acadêmico e Calendário de Eventos 2027. https://tampe
+ lini.github.io/calendario-academico-2027/
+CATEGORIES:Agenda docente
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0719-semana-pedagogica-2027-2@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270719
+DTEND;VALUE=DATE:20270724
+SUMMARY:Semana Pedagógica 2027/2
+DESCRIPTION:Capacitação docente. Agenda docente. Fonte: Calendário Acad
+ êmico e Calendário de Eventos 2027. https://tampelini.github.io/calendar
+ io-academico-2027/
+CATEGORIES:Agenda docente
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0726-inicio-do-periodo-letivo-2027-2@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270726
+DTEND;VALUE=DATE:20270727
+SUMMARY:Início do período letivo 2027/2
+DESCRIPTION:Primeiro dia de aula do 2º semestre. Período letivo. Fonte: C
+ alendário Acadêmico e Calendário de Eventos 2027. https://tampelini.git
+ hub.io/calendario-academico-2027/
+CATEGORIES:Período letivo
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0727-ii-conexao-ods@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270727
+DTEND;VALUE=DATE:20270728
+SUMMARY:II Conexão ODS
+DESCRIPTION:Eventos acadêmicos. Fonte: Calendário de Eventos 2027. https:
+ //tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Eventos acadêmicos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0729-festa-junina@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270729
+DTEND;VALUE=DATE:20270730
+SUMMARY:Festa Junina
+DESCRIPTION:Gincana e ações. Fonte: Calendário de Eventos 2027. https://
+ tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Gincana e ações
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0811-dia-do-estudante@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270811
+DTEND;VALUE=DATE:20270812
+SUMMARY:Dia do Estudante
+DESCRIPTION:Gincana e ações. Fonte: Calendário de Eventos 2027. https://
+ tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Gincana e ações
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0814-projetos-e-mentorias@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270815
+SUMMARY:Projetos e Mentorias
+DESCRIPTION:Sábado letivo que pode ser computado como TDE. Projetos e Ment
+ orias. Fonte: Calendário Acadêmico e Calendário de Eventos 2027. https:
+ //tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Projetos e Mentorias
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0820-prazo-final-para-entrega-dos-planos-de-e@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270820
+DTEND;VALUE=DATE:20270821
+SUMMARY:Prazo final para entrega dos planos de ensino
+DESCRIPTION:No Calendário Acadêmico consta como fechamento dos planos de 
+ ensino. Prazos acadêmicos. Fonte: Calendário Acadêmico e Calendário de
+  Eventos 2027. https://tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Prazos acadêmicos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0825-xix-encontro-paranaense-de-psicologia@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270825
+DTEND;VALUE=DATE:20270828
+SUMMARY:XIX Encontro Paranaense de Psicologia
+DESCRIPTION:Data a confirmar. Eventos acadêmicos. Fonte: Calendário de Ev
+ entos 2027. https://tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Eventos acadêmicos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0826-treinamento-de-lideres@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270826
+DTEND;VALUE=DATE:20270827
+SUMMARY:Treinamento de líderes
+DESCRIPTION:Gincana e ações. Fonte: Calendário de Eventos 2027. https://
+ tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Gincana e ações
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0828-projetos-e-mentorias@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270828
+DTEND;VALUE=DATE:20270829
+SUMMARY:Projetos e Mentorias
+DESCRIPTION:Sábado letivo que pode ser computado como TDE. Projetos e Ment
+ orias. Fonte: Calendário Acadêmico e Calendário de Eventos 2027. https:
+ //tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Projetos e Mentorias
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0830-prazo-final-para-matricula-e-rematricula@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270830
+DTEND;VALUE=DATE:20270831
+SUMMARY:Prazo final para matrícula e rematrícula
+DESCRIPTION:Prazos acadêmicos. Fonte: Calendário Acadêmico e Calendário
+  de Eventos 2027. https://tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Prazos acadêmicos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0830-prazo-final-para-aproveitamento-de-estud@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270830
+DTEND;VALUE=DATE:20270831
+SUMMARY:Prazo final para aproveitamento de estudos
+DESCRIPTION:Prazos acadêmicos. Fonte: Calendário Acadêmico e Calendário
+  de Eventos 2027. https://tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Prazos acadêmicos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0906-recesso-e-feriado-da-independencia-do-br@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270906
+DTEND;VALUE=DATE:20270908
+SUMMARY:Recesso e feriado da Independência do Brasil
+DESCRIPTION:Recesso em 06/09 e feriado nacional em 07/09. Feriados e recess
+ os. Fonte: Calendário Acadêmico e Calendário de Eventos 2027. https://t
+ ampelini.github.io/calendario-academico-2027/
+CATEGORIES:Feriados e recessos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0909-dia-do-administrador@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270909
+DTEND;VALUE=DATE:20270910
+SUMMARY:Dia do Administrador
+DESCRIPTION:Gincana e ações. Fonte: Calendário de Eventos 2027. https://
+ tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Gincana e ações
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0911-projetos-e-mentorias@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270912
+SUMMARY:Projetos e Mentorias
+DESCRIPTION:Sábado letivo que pode ser computado como TDE. Projetos e Ment
+ orias. Fonte: Calendário Acadêmico e Calendário de Eventos 2027. https:
+ //tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Projetos e Mentorias
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0913-semana-academica-de-administracao@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270918
+SUMMARY:Semana Acadêmica de Administração
+DESCRIPTION:Eventos acadêmicos. Fonte: Calendário de Eventos 2027. https:
+ //tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Eventos acadêmicos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0914-reuniao-consup@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270914
+DTEND;VALUE=DATE:20270915
+SUMMARY:Reunião CONSUP
+DESCRIPTION:Institucional. Fonte: Calendário Acadêmico e Calendário de E
+ ventos 2027. https://tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Institucional
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0920-aniversario-do-biopark@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270920
+DTEND;VALUE=DATE:20270921
+SUMMARY:Aniversário do Biopark
+DESCRIPTION:Institucional. Fonte: Calendário Acadêmico e Calendário de E
+ ventos 2027. https://tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Institucional
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:0925-projetos-e-mentorias@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270926
+SUMMARY:Projetos e Mentorias
+DESCRIPTION:Sábado letivo que pode ser computado como TDE. Projetos e Ment
+ orias. Fonte: Calendário Acadêmico e Calendário de Eventos 2027. https:
+ //tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Projetos e Mentorias
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1009-projetos-e-mentorias@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271010
+SUMMARY:Projetos e Mentorias
+DESCRIPTION:Sábado letivo que pode ser computado como TDE. Projetos e Ment
+ orias. Fonte: Calendário Acadêmico e Calendário de Eventos 2027. https:
+ //tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Projetos e Mentorias
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1011-recesso-e-feriado-de-nossa-senhora-apare@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20271011
+DTEND;VALUE=DATE:20271013
+SUMMARY:Recesso e feriado de Nossa Senhora Aparecida
+DESCRIPTION:Recesso em 11/10 e feriado nacional em 12/10. Feriados e recess
+ os. Fonte: Calendário Acadêmico e Calendário de Eventos 2027. https://t
+ ampelini.github.io/calendario-academico-2027/
+CATEGORIES:Feriados e recessos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1013-recesso-do-dia-dos-professores@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20271013
+DTEND;VALUE=DATE:20271014
+SUMMARY:Recesso do Dia dos Professores
+DESCRIPTION:Feriados e recessos. Fonte: Calendário Acadêmico e Calendári
+ o de Eventos 2027. https://tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Feriados e recessos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1014-seminario-da-pedagogia@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20271014
+DTEND;VALUE=DATE:20271016
+SUMMARY:Seminário da Pedagogia
+DESCRIPTION:Eventos acadêmicos. Fonte: Calendário de Eventos 2027. https:
+ //tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Eventos acadêmicos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1016-agrocomputacao@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20271016
+DTEND;VALUE=DATE:20271017
+SUMMARY:Agrocomputação
+DESCRIPTION:Eventos acadêmicos. Fonte: Calendário de Eventos 2027. https:
+ //tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Eventos acadêmicos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1019-v-congresso-interdisciplinar-de-pesquisa@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20271019
+DTEND;VALUE=DATE:20271022
+SUMMARY:V Congresso Interdisciplinar de Pesquisa e I Congresso de Extensão
+DESCRIPTION:Eventos acadêmicos. Fonte: Calendário Acadêmico e Calendári
+ o de Eventos 2027. https://tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Eventos acadêmicos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1023-projetos-e-mentorias@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20271023
+DTEND;VALUE=DATE:20271024
+SUMMARY:Projetos e Mentorias
+DESCRIPTION:Sábado letivo que pode ser computado como TDE. Projetos e Ment
+ orias. Fonte: Calendário Acadêmico e Calendário de Eventos 2027. https:
+ //tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Projetos e Mentorias
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1101-recesso-e-feriado-de-finados@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271103
+SUMMARY:Recesso e feriado de Finados
+DESCRIPTION:Recesso em 01/11 e feriado nacional em 02/11. Feriados e recess
+ os. Fonte: Calendário Acadêmico e Calendário de Eventos 2027. https://t
+ ampelini.github.io/calendario-academico-2027/
+CATEGORIES:Feriados e recessos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1108-avaliacao-institucional-cpa@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20271108
+DTEND;VALUE=DATE:20271201
+SUMMARY:Avaliação Institucional CPA
+DESCRIPTION:O documento registra "08 e 30/11" e destaca os dias úteis do i
+ ntervalo. Aqui o período aparece de 08 a 30/11. Avaliação CPA. Fonte: C
+ alendário Acadêmico e Calendário de Eventos 2027. https://tampelini.git
+ hub.io/calendario-academico-2027/
+CATEGORIES:Avaliação CPA
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1113-projetos-e-mentorias@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20271113
+DTEND;VALUE=DATE:20271114
+SUMMARY:Projetos e Mentorias
+DESCRIPTION:Sábado letivo que pode ser computado como TDE. Projetos e Ment
+ orias. Fonte: Calendário Acadêmico e Calendário de Eventos 2027. https:
+ //tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Projetos e Mentorias
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1115-proclamacao-da-republica@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20271115
+DTEND;VALUE=DATE:20271116
+SUMMARY:Proclamação da República
+DESCRIPTION:Feriado nacional. Feriados e recessos. Fonte: Calendário Acad
+ êmico e Calendário de Eventos 2027. https://tampelini.github.io/calendar
+ io-academico-2027/
+CATEGORIES:Feriados e recessos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1119-palestra-sobre-consciencia-negra@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20271119
+DTEND;VALUE=DATE:20271120
+SUMMARY:Palestra sobre Consciência Negra
+DESCRIPTION:Gincana e ações. Fonte: Calendário de Eventos 2027. https://
+ tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Gincana e ações
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1120-dia-nacional-de-zumbi-e-da-consciencia-n@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20271120
+DTEND;VALUE=DATE:20271121
+SUMMARY:Dia Nacional de Zumbi e da Consciência Negra
+DESCRIPTION:Feriado nacional. Feriados e recessos. Fonte: Calendário Acad
+ êmico e Calendário de Eventos 2027. https://tampelini.github.io/calendar
+ io-academico-2027/
+CATEGORIES:Feriados e recessos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1122-inicio-das-rematriculas-para-2028-1@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20271122
+DTEND;VALUE=DATE:20271123
+SUMMARY:Início das rematrículas para 2028/1
+DESCRIPTION:Prazos acadêmicos. Fonte: Calendário Acadêmico e Calendário
+  de Eventos 2027. https://tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Prazos acadêmicos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1123-acao-de-conscientizacao-dos-professores@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20271123
+DTEND;VALUE=DATE:20271124
+SUMMARY:Ação de conscientização dos professores
+DESCRIPTION:Gincana e ações. Fonte: Calendário de Eventos 2027. https://
+ tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Gincana e ações
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1127-projetos-e-mentorias@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20271127
+DTEND;VALUE=DATE:20271128
+SUMMARY:Projetos e Mentorias
+DESCRIPTION:Sábado letivo que pode ser computado como TDE. Projetos e Ment
+ orias. Fonte: Calendário Acadêmico e Calendário de Eventos 2027. https:
+ //tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Projetos e Mentorias
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1210-encerramento-do-periodo-letivo-2027-2@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20271210
+DTEND;VALUE=DATE:20271211
+SUMMARY:Encerramento do período letivo 2027/2
+DESCRIPTION:Último dia letivo do 2º semestre. Período letivo. Fonte: Cal
+ endário Acadêmico e Calendário de Eventos 2027. https://tampelini.githu
+ b.io/calendario-academico-2027/
+CATEGORIES:Período letivo
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1210-inicio-do-recesso-discente@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20271210
+DTEND;VALUE=DATE:20271211
+SUMMARY:Início do recesso discente
+DESCRIPTION:Após as atividades do dia\, ressalvadas as Novas Oportunidades
+ . Período letivo. Fonte: Calendário Acadêmico e Calendário de Eventos 
+ 2027. https://tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Período letivo
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1213-novas-oportunidades@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20271213
+DTEND;VALUE=DATE:20271218
+SUMMARY:Novas Oportunidades
+DESCRIPTION:Período de exames finais\, observado o feriado de 14/12. Não 
+ integra a contagem dos dias letivos. Período letivo. Fonte: Calendário A
+ cadêmico e Calendário de Eventos 2027. https://tampelini.github.io/calen
+ dario-academico-2027/
+CATEGORIES:Período letivo
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1214-feriado-municipal-de-toledo@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20271214
+DTEND;VALUE=DATE:20271215
+SUMMARY:Feriado municipal de Toledo
+DESCRIPTION:Feriados e recessos. Fonte: Calendário Acadêmico e Calendári
+ o de Eventos 2027. https://tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Feriados e recessos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1217-fechamento-dos-diarios-de-classe@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20271217
+DTEND;VALUE=DATE:20271218
+SUMMARY:Fechamento dos diários de classe
+DESCRIPTION:Prazos acadêmicos. Fonte: Calendário Acadêmico e Calendário
+  de Eventos 2027. https://tampelini.github.io/calendario-academico-2027/
+CATEGORIES:Prazos acadêmicos
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1220-ferias-docentes@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20271220
+DTEND;VALUE=DATE:20280120
+SUMMARY:Férias docentes
+DESCRIPTION:De 20/12/2027 a 19/01/2028. Agenda docente. Fonte: Calendário 
+ Acadêmico e Calendário de Eventos 2027. https://tampelini.github.io/cale
+ ndario-academico-2027/
+CATEGORIES:Agenda docente
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1225-natal@calendario-academico-2027
+DTSTAMP:20261218T200958Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:Natal
+DESCRIPTION:Feriado nacional. Feriados e recessos. Fonte: Calendário Acad
+ êmico e Calendário de Eventos 2027. https://tampelini.github.io/calendar
+ io-academico-2027/
+CATEGORIES:Feriados e recessos
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
